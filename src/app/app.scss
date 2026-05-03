@@ -1,0 +1,68 @@
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.brand {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 18px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.desktop-menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.my-link {
+  color: white;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.my-link.active {
+  background-color: rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+}
+
+.mobile-menu-button {
+  display: none;
+  color: white;
+}
+
+.active-menu {
+  font-weight: 600;
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+.content {
+  padding: 24px;
+}
+
+/* Responsivo para celular */
+@media (max-width: 600px) {
+  .desktop-menu {
+    display: none;
+  }
+
+  .mobile-menu-button {
+    display: inline-flex;
+  }
+
+  .brand {
+    font-size: 16px;
+  }
+
+  .content {
+    padding: 16px;
+  }
+}
