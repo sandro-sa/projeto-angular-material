@@ -13,8 +13,32 @@
 
     <p class="page-description">
       Preencha os dados abaixo para cadastrar um novo cliente.
+
     </p>
 
+    @if(mensagemErro){
+      <app-app-alert
+      type="error"
+      title="Error ao salvar"
+      [message]="mensagemErro"
+      (closed)="mensagemErro = ''"
+      >
+    
+    </app-app-alert>
+    }
+
+     @if(mensagemSucesso){
+      <app-app-alert
+      type="success"
+      title="Sucesso ao salvar"
+      [message]="mensagemSucesso"
+      (closed)="mensagemSucesso = ''"
+      >
+    
+    </app-app-alert>
+    }
+ 
+ 
     <div class="row">
       <div class="col-12">
         <form 
@@ -49,7 +73,8 @@
                         required 
                         minlength="3" 
                         maxlength="120" 
-                        ngModel #nomeModel="ngModel"
+                        [(ngModel)]="cliente.nome"
+                        #nomeModel="ngModel"
                         aria-describedby="nome-ajuda" 
                         [attr.aria-invalid]="nomeModel.invalid && nomeModel.touched">
 
@@ -90,7 +115,7 @@
                         autocomplete="email"
                         required
                         email
-                        [(ngModel)]="cliente.nome"
+                        [(ngModel)]="cliente.email"
                         #emailModel="ngModel"
                         aria-describedby="email-ajuda"
                         [attr.aria-invalid]="emailModel.invalid && emailModel.touched ? 'true' : null"

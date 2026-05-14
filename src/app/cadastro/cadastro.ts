@@ -7,6 +7,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { RouterLink } from "@angular/router";
 import { Cliente } from './cliente';
+import { ClienteService } from '../services/cliente-service';
+import { AppAlert } from '../shared/components/app-alert/app-alert';
 
 @Component({
 	selector: 'app-cadastro',
@@ -17,16 +19,36 @@ import { Cliente } from './cliente';
     MatInputModule,
     MatIconModule,
 	MatButtonModule,
-    RouterLink
+    RouterLink,
+	AppAlert
 ],
 	templateUrl: './cadastro.html',
 	styleUrl: './cadastro.scss',
 })
 export class Cadastro {
 
+	mensagemErro: string = '';
+	mensagemSucesso: string = '';
+
+	constructor(private service: ClienteService){}
+
 	cliente: Cliente = Cliente.newCliente();
 
 	submitForm(){
-		console.log("Dados do cliente", this.cliente)
+
+		this.mensagemErro = '';
+		this.mensagemSucesso = '';
+
+		try {
+			console.log('Dados do cliente', this.cliente);
+
+			this.service.salvar(this.cliente);
+
+			this.mensagemSucesso = 'Cliente cadastrado com sucesso!'
+
+		} catch (error: any) {
+			this.mensagemErro = error.message;
+		}
+
 	}
  }

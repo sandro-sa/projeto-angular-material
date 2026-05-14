@@ -1,0 +1,38 @@
+@if (visible) {
+  <div
+    [class]="'app-alert app-alert--' + type"
+    [attr.role]="role"
+    [attr.aria-live]="ariaLive"
+    aria-atomic="true"
+  >
+    <mat-icon class="app-alert__icon" aria-hidden="true">
+      {{ icon }}
+    </mat-icon>
+
+    <div class="app-alert__content">
+      @if (title) {
+        <strong class="app-alert__title">
+          {{ title }}
+        </strong>
+      }
+
+      <span class="app-alert__message">
+        {{ message }}
+      </span>
+
+      <ng-content></ng-content>
+    </div>
+
+    @if (closable) {
+      <button
+        mat-icon-button
+        type="button"
+        class="app-alert__close"
+        aria-label="Fechar alerta"
+        (click)="fechar()"
+      >
+        <mat-icon aria-hidden="true">close</mat-icon>
+      </button>
+    }
+  </div>
+}

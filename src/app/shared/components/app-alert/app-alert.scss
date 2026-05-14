@@ -1,0 +1,57 @@
+.app-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  border-left: 5px solid;
+}
+
+.app-alert__icon {
+  margin-top: 2px;
+}
+
+.app-alert__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.app-alert__title {
+  font-weight: 600;
+}
+
+.app-alert__message {
+  font-size: 14px;
+}
+
+.app-alert__close {
+  margin-top: -8px;
+  margin-right: -8px;
+}
+
+.app-alert--success {
+  background-color: #e8f5e9;
+  color: #1b5e20;
+  border-color: #2e7d32;
+}
+
+.app-alert--error {
+  background-color: #ffebee;
+  color: #b71c1c;
+  border-color: #d32f2f;
+}
+
+.app-alert--warning {
+  background-color: #fff8e1;
+  color: #795548;
+  border-color: #f9a825;
+}
+
+.app-alert--info {
+  background-color: #e3f2fd;
+  color: #0d47a1;
+  border-color: #1976d2;
+}
