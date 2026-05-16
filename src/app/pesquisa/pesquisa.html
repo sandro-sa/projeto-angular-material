@@ -1,1 +1,46 @@
-<p>pesquisa works!</p>
+
+<main class="container" id="conteudo-principal">
+
+    <nav class="breadcrumb" aria-label="Caminho da página">
+    <a routerLink="/">Início</a>
+    <span aria-hidden="true">/</span>
+    <span>Pesquisa de clientes</span>
+    </nav>
+
+  <section aria-labelledby="titulo-cadastro">
+    <h1 id="titulo-cadastro" class="page-title">
+      Pesquisa de clientes
+    </h1>
+
+    <p class="page-description">
+      Preencha os dados abaixo para procurar por um cliente.
+
+    </p>
+
+<div class="row">
+    <div class="col-12" >
+        <form class="mt-60" #buscaForm="ngForm" (ngSubmit)="submitPesquisa()"  autocomplete="on"   novalidate aria-describedby="descricao-formulario">
+            <mat-card >
+                <mat-card-header>
+                    <mat-card-title>Consulta</mat-card-title>
+                </mat-card-header>
+                <mat-card-content class="mt-20">
+                    <div class="row">
+                        <div class="col-12 " >
+                            <mat-form-field appearance="outline" class="width-100">
+                                <mat-label>Nome:</mat-label>
+                                <input name="nomePesquisa"  matInput placeholder="Sandro Amancio" required id="nomePesquisa" [(ngModel)]="nomePesquisa"/>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                </mat-card-content>
+                 <mat-card-actions align="end" class="form-actions">
+                    <button  mat-raised-button color="primary" type="submit" [disabled]="buscaForm.invalid">
+                        <mat-icon fontIcon="search"></mat-icon>
+                        Pesquisar
+                    </button>
+                </mat-card-actions>
+            </mat-card>
+        </form>
+    </div>
+</div>

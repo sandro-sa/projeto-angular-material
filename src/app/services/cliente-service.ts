@@ -33,7 +33,17 @@ export class ClienteService {
 
   }
 
-  getStorage() :Cliente[] {
+  searchClientes(nome: string): Cliente[]{
+
+    const clientes = this.getStorage()
+
+    if(!nome) {
+      return clientes;
+    }
+    return clientes.filter(cliente => cliente.nome?.indexOf(nome) !== -1);
+  }
+
+  private getStorage() :Cliente[] {
 
     const clienteRepositories = localStorage.getItem(ClienteService.CLIENTES_REPOSITORIES);
 
