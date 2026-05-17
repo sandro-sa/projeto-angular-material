@@ -9,6 +9,8 @@ import { Router, RouterLink } from '@angular/router';
 import { ClienteService } from '../services/cliente-service';
 import { Cliente } from '../cadastro/cliente';
 import Swal from 'sweetalert2'
+import { NgxMaskPipe } from 'ngx-mask';
+import { SlicePipe } from '@angular/common';
 export interface PeriodicElement {
   name: string;
   position: number;
@@ -18,7 +20,18 @@ export interface PeriodicElement {
 
 @Component({
   selector: 'app-pesquisa',
-  imports: [MatInputModule, MatCardModule, MatIconModule, FormsModule, MatTableModule, RouterLink, MatButtonModule],
+  imports: [ MatInputModule, 
+    MatCardModule, 
+    MatIconModule, 
+    FormsModule, 
+    MatTableModule, 
+    RouterLink, 
+    MatButtonModule,
+    NgxMaskPipe,
+    SlicePipe
+
+
+],
   templateUrl: './pesquisa.html',
   styleUrl: './pesquisa.scss',
 })
@@ -27,7 +40,7 @@ export class Pesquisa implements OnInit {
   @ViewChild(MatTable) table!: MatTable<Cliente>;
   nomePesquisa: string = '';
   dataSource = new MatTableDataSource<Cliente>([]);
-  displayedColumns: string[] = ['ID', 'Nome', 'E-mail', 'Data Nascimento', 'Ações'];
+  displayedColumns: string[] = ['ID', 'Nome','CPF', 'E-mail', 'Data Nascimento', 'Ações'];
 
 
   constructor(private service: ClienteService, private router: Router) { }

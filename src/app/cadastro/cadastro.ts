@@ -9,6 +9,7 @@ import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { Cliente } from './cliente';
 import { ClienteService } from '../services/cliente-service';
 import { AppAlert } from '../shared/components/app-alert/app-alert';
+import { NgxMaskDirective } from 'ngx-mask';
 
 @Component({
 	selector: 'app-cadastro',
@@ -20,7 +21,8 @@ import { AppAlert } from '../shared/components/app-alert/app-alert';
     MatIconModule,
 	MatButtonModule,
     RouterLink,
-	AppAlert
+	AppAlert,
+	NgxMaskDirective
 ],
 	templateUrl: './cadastro.html',
 	styleUrl: './cadastro.scss',

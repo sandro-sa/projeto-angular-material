@@ -112,33 +112,28 @@
 										<mat-form-field appearance="outline" class="width-100">
 											<mat-label>CPF</mat-label>
 
-											<input matInput type="text" name="cpf" id="cpf" placeholder="00000000000"
-												autocomplete="off" inputmode="numeric" required minlength="11"
-												maxlength="11" pattern="[0-9]{11}" [(ngModel)]="cliente.cpf"
-												#cpfModel="ngModel" aria-describedby="cpf-ajuda"
-												[attr.aria-invalid]="cpfModel.invalid && cpfModel.touched ? 'true' : null">
+											<input 
+												matInput 
+												type="text" 
+												name="cpf" 
+												id="cpf" 
+												placeholder="000.000.000-00"
+												autocomplete="off" 
+												inputmode="numeric" 
+												[(ngModel)]="cliente.cpf"
+												#cpfModel="ngModel" 
+												aria-describedby="cpf-ajuda"
+												[attr.aria-invalid]="cpfModel.invalid && cpfModel.touched ? 'true' : null" 
+												mask="000.000.000-00" />
 
-											<mat-hint id="cpf-ajuda">
-												Digite apenas os 11 números do CPF.
-											</mat-hint>
+												<mat-hint id="cpf-ajuda">Digite apenas os números do CPF.</mat-hint>
 
-											@if (cpfModel.hasError('required') && cpfModel.touched) {
-											<mat-error>
-												O CPF é obrigatório.
-											</mat-error>
-											}
+												@if(cpfModel.invalid && cpfModel.touched){
+													<mat-error>CPF obrigatório ou incompleto</mat-error>
+												}
 
-											@if (cpfModel.hasError('minlength') && cpfModel.touched) {
-											<mat-error>
-												O CPF deve ter 11 números.
-											</mat-error>
-											}
-
-											@if (cpfModel.hasError('pattern') && cpfModel.touched) {
-											<mat-error>
-												O CPF deve conter apenas números.
-											</mat-error>
-											}
+											
+												
 										</mat-form-field>
 									</div>
 
