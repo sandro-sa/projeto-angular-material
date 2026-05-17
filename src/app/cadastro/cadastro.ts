@@ -44,6 +44,7 @@ export class Cadastro implements OnInit {
 			if(!this.edit){
 				this.service.salvar(this.cliente);
 				this.mensagemSucesso = 'Cliente cadastrado com sucesso!'
+				this.cliente = Cliente.newCliente();
 
 			}else{
 				this.service.update(this.cliente);

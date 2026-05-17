@@ -1,98 +1,97 @@
-
 <main class="container" id="conteudo-principal">
 
-    <nav class="breadcrumb" aria-label="Caminho da página">
-    <a routerLink="/">Início</a>
-    <span aria-hidden="true">/</span>
-    <span>Pesquisa de clientes</span>
-    </nav>
+	<nav class="breadcrumb" aria-label="Caminho da página">
+		<a routerLink="/">Início</a>
+		<span aria-hidden="true">/</span>
+		<span>Pesquisa de clientes</span>
+	</nav>
 
-  <section aria-labelledby="titulo-cadastro">
-    <h1 id="titulo-cadastro" class="page-title">
-      Pesquisa de clientes
-    </h1>
+	<section aria-labelledby="titulo-cadastro">
+		<h1 id="titulo-cadastro" class="page-title">
+			Pesquisa de clientes
+		</h1>
 
-    <p class="page-description">
-      Preencha os dados abaixo para procurar por um cliente.
+		<p class="page-description">
+			Preencha os dados abaixo para procurar por um cliente.
 
-    </p>
+		</p>
 
-<div class="row">
-    <div class="col-12" >
-        <form class="mt-60" #buscaForm="ngForm" (ngSubmit)="submitPesquisa()"  autocomplete="on"   novalidate aria-describedby="descricao-formulario">
-            <mat-card >
-                <mat-card-header>
-                    <mat-card-title>Consulta</mat-card-title>
-                </mat-card-header>
-                <mat-card-content class="mt-20">
-                    <div class="row">
-                        <div class="col-12 " >
-                            <mat-form-field appearance="outline" class="width-100">
-                                <mat-label>Nome:</mat-label>
-                                <input name="nomePesquisa"  matInput placeholder="Sandro Amancio" required id="nomePesquisa" [(ngModel)]="nomePesquisa"/>
-                            </mat-form-field>
-                        </div>
-                    </div>
-                </mat-card-content>
-                 <mat-card-actions align="end" class="form-actions">
-                    <button  mat-raised-button color="primary" type="submit" [disabled]="buscaForm.invalid">
-                        <mat-icon fontIcon="search"></mat-icon>
-                        Pesquisar
-                    </button>
-                </mat-card-actions>
-            </mat-card>
-        </form>
-    </div>
-
-
-    <table mat-table [dataSource]="listaClientes" class="mat-elevation-z8" class="mt-30">
-
-  <!--- Note that these columns can be defined in any order.
-        The actual rendered columns are set as a property on the row definition" -->
-
-  <!-- Position Column -->
-  <ng-container matColumnDef="ID">
-    <th mat-header-cell *matHeaderCellDef> No. </th>
-    <td mat-cell *matCellDef="let cliente"> {{cliente.id}} </td>
-  </ng-container>
-
-  <!-- Name Column -->
-  <ng-container matColumnDef="Nome">
-    <th mat-header-cell *matHeaderCellDef> Nome </th>
-    <td mat-cell *matCellDef="let cliente"> {{cliente.nome}} </td>
-  </ng-container>
-
-  <!-- Weight Column -->
-  <ng-container matColumnDef="E-mail">
-    <th mat-header-cell *matHeaderCellDef> E-mail </th>
-    <td mat-cell *matCellDef="let cliente"> {{cliente.email}} </td>
-  </ng-container>
-
-  <!-- Symbol Column -->
-  <ng-container matColumnDef="Data Nascimento">
-    <th mat-header-cell *matHeaderCellDef> Data Nascimento </th>
-    <td mat-cell *matCellDef="let cliente"> {{cliente.dataNascimento}} </td>
-  </ng-container>
-
-  <ng-container matColumnDef="Ações">
-    <th mat-header-cell *matHeaderCellDef> Acões </th>
-    <td mat-cell *matCellDef="let cliente">
-        <button type="button" color="primary"  mat-button (click)="showEdit(cliente.id)">
-            <mat-icon fontIcon="edit"></mat-icon> Editar
-        </button>
-
-         <button type="button" mat-button color="primary"  (click)="showDelete(cliente.id)" class="c-danger">
-								<mat-icon fontIcon="delete"></mat-icon> Excuir
-					</button>
-    </td>
-
-  </ng-container>
-
-  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-</table>
+		<div class="row">
+			<div class="col-12">
+				<form class="mt-60" #buscaForm="ngForm" (ngSubmit)="submitPesquisa()" autocomplete="on" novalidate
+					aria-describedby="descricao-formulario">
+					<mat-card>
+						<mat-card-header>
+							<mat-card-title>Consulta</mat-card-title>
+						</mat-card-header>
+						<mat-card-content class="mt-20">
+							<div class="row">
+								<div class="col-12 ">
+									<mat-form-field appearance="outline" class="width-100">
+										<mat-label>Nome:</mat-label>
+										<input name="nomePesquisa" matInput placeholder="Sandro Amancio" required
+											id="nomePesquisa" [(ngModel)]="nomePesquisa" />
+									</mat-form-field>
+								</div>
+							</div>
+						</mat-card-content>
+						<mat-card-actions align="end" class="form-actions">
+							<button mat-raised-button color="primary" type="submit" [disabled]="buscaForm.invalid">
+								<mat-icon fontIcon="search"></mat-icon>
+								Pesquisar
+							</button>
+						</mat-card-actions>
+					</mat-card>
+				</form>
+			</div>
 
 
+			<table mat-table [dataSource]="dataSource" class="mt-30">
+
+				<!-- Position Column -->
+				<ng-container matColumnDef="ID">
+					<th mat-header-cell *matHeaderCellDef> No. </th>
+					<td mat-cell *matCellDef="let cliente"> {{cliente.id}} </td>
+				</ng-container>
+
+				<!-- Name Column -->
+				<ng-container matColumnDef="Nome">
+					<th mat-header-cell *matHeaderCellDef> Nome </th>
+					<td mat-cell *matCellDef="let cliente"> {{cliente.nome}} </td>
+				</ng-container>
+
+				<!-- Weight Column -->
+				<ng-container matColumnDef="E-mail">
+					<th mat-header-cell *matHeaderCellDef> E-mail </th>
+					<td mat-cell *matCellDef="let cliente"> {{cliente.email}} </td>
+				</ng-container>
+
+				<!-- Symbol Column -->
+				<ng-container matColumnDef="Data Nascimento">
+					<th mat-header-cell *matHeaderCellDef> Data Nascimento </th>
+					<td mat-cell *matCellDef="let cliente"> {{cliente.dataNascimento}} </td>
+				</ng-container>
+
+				<ng-container matColumnDef="Ações">
+					<th mat-header-cell *matHeaderCellDef> Acões </th>
+					<td mat-cell *matCellDef="let cliente">
+						<button type="button" color="primary" mat-button (click)="showEdit(cliente.id)">
+							<mat-icon fontIcon="edit"></mat-icon> Editar
+						</button>
+
+						<button type="button" mat-button color="primary" (click)="showDelete(cliente.id)"
+							class="c-danger">
+							<mat-icon fontIcon="delete"></mat-icon> Excuir
+						</button>
+					</td>
+
+				</ng-container>
+
+				<tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+				<tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+			</table>
 
 
-</div>
+
+
+		</div>

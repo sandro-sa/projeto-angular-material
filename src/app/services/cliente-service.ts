@@ -36,10 +36,16 @@ export class ClienteService {
 		return true;
 	}
 
-	destroy(id: string): void {
+	destroy(id: string): boolean {
 		const storage = this.getStorage();
+		
 		const clientesAtualizados = storage.filter(cliente => cliente.id !== id);
+
+		if(clientesAtualizados.length == storage.length){
+			return false;
+		}
 		localStorage.setItem(ClienteService.CLIENTES_REPOSITORIES, JSON.stringify(clientesAtualizados));
+		return true;
 	}
 	
 	getClienteForId(id: string): Cliente | undefined {
