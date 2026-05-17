@@ -1,61 +1,90 @@
 import { Injectable } from '@angular/core';
 import { Cliente } from '../cadastro/cliente';
+import { E } from '@angular/cdk/keycodes';
 
 @Injectable({
-  providedIn: 'root',
+	providedIn: 'root',
 })
 export class ClienteService {
 
-  static CLIENTES_REPOSITORIES  = "_CLIENTES"
+	static CLIENTES_REPOSITORIES = "_CLIENTES"
 
-  constructor(){}
+	constructor() { }
 
-  salvar(cliente: Cliente){
-    console.log("Cliente chegou:", cliente)
-    const storage = this.getStorage()
-    this.emailOrCpfExist(cliente);
-    storage.push(cliente);
-    localStorage.setItem(ClienteService.CLIENTES_REPOSITORIES, JSON.stringify(storage));
-      
-  }
+	salvar(cliente: Cliente) {
+		console.log("Cliente chegou:", cliente)
+		const storage = this.getStorage()
+		this.emailOrCpfExist(cliente);
+		storage.push(cliente);
+		localStorage.setItem(ClienteService.CLIENTES_REPOSITORIES, JSON.stringify(storage));
 
-  emailOrCpfExist(cliente: Cliente){
-    const storage = this.getStorage();
-    const cpf = storage.some(c => c.cpf == cliente.cpf);
-    if(cpf){
-      throw new Error("CPF já cadastrado");
-    }
+	}
 
-     const email = storage.some(c => c.email == cliente.email);
-    if(email){
-      throw new Error("E-mail já cadastrado");
-    }
+	update(editCliente: Cliente): boolean {
+		const storage = this.getStorage();
+		const index = storage.findIndex(cliente => cliente.id === editCliente.id);
 
-  }
+		if (index === -1) {
+			return false;
+		}
 
-  searchClientes(nome: string): Cliente[]{
+		storage[index] = {
+			...storage[index],
+			...editCliente
+		}
+		localStorage.setItem(ClienteService.CLIENTES_REPOSITORIES, JSON.stringify(storage));
+		return true;
+	}
 
-    const clientes = this.getStorage()
+	destroy(id: string): void {
+		const storage = this.getStorage();
+		const clientesAtualizados = storage.filter(cliente => cliente.id !== id);
+		localStorage.setItem(ClienteService.CLIENTES_REPOSITORIES, JSON.stringify(clientesAtualizados));
+	}
+	
+	getClienteForId(id: string): Cliente | undefined {
+		const clientes = this.getStorage()
+		return clientes.find(cliente => cliente.id === id);
+	}
 
-    if(!nome) {
-      return clientes;
-    }
-    return clientes.filter(cliente => cliente.nome?.indexOf(nome) !== -1);
-  }
 
-  private getStorage() :Cliente[] {
+	emailOrCpfExist(cliente: Cliente) {
+		const storage = this.getStorage();
+		const cpf = storage.some(c => c.cpf == cliente.cpf);
+		if (cpf) {
+			throw new Error("CPF já cadastrado");
+		}
 
-    const clienteRepositories = localStorage.getItem(ClienteService.CLIENTES_REPOSITORIES);
+		const email = storage.some(c => c.email == cliente.email);
+		if (email) {
+			throw new Error("E-mail já cadastrado");
+		}
 
-    if(clienteRepositories){
-      const clientes: Cliente [] = JSON.parse(clienteRepositories);
-      return clientes;
-    }
+	}
 
-    const clientes: Cliente [] = [];
-    localStorage.setItem(ClienteService.CLIENTES_REPOSITORIES, JSON.stringify(clientes))
-    return clientes;
+	searchClientes(nome: string): Cliente[] {
 
-  }
+		const clientes = this.getStorage()
+
+		if (!nome) {
+			return clientes;
+		}
+		return clientes.filter(cliente => cliente.nome?.indexOf(nome) !== -1);
+	}
+
+	private getStorage(): Cliente[] {
+
+		const clienteRepositories = localStorage.getItem(ClienteService.CLIENTES_REPOSITORIES);
+
+		if (clienteRepositories) {
+			const clientes: Cliente[] = JSON.parse(clienteRepositories);
+			return clientes;
+		}
+
+		const clientes: Cliente[] = [];
+		localStorage.setItem(ClienteService.CLIENTES_REPOSITORIES, JSON.stringify(clientes))
+		return clientes;
+
+	}
 
 }

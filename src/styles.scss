@@ -67,19 +67,19 @@ body {
    CORES DE TEXTO
 ========================= */
 
-.c-primary {  color: var(--color-primary);}
-.c-primary-dark {  color: var(--color-primary-dark);}
-.c-primary-light {  color: var(--color-primary-light);}
-.c-accent {  color: var(--color-accent);}
-.c-accent-dark {  color: var(--color-accent-dark);}
-.c-accent-light {  color: var(--color-accent-light);}
-.c-text-primary {  color: var(--color-text-primary);}
-.c-text-secondary {  color: var(--color-text-secondary);}
-.c-text-light {  color: var(--color-text-light);}
-.c-success {  color: var(--color-success);}
-.c-warning {  color: var(--color-warning);}
-.c-danger {  color: var(--color-danger);}
-.c-info {  color: var(--color-info);}
+.c-primary {  color: var(--color-primary) !important;}
+.c-primary-dark {  color: var(--color-primary-dark) !important;}
+.c-primary-light {  color: var(--color-primary-light) !important;}
+.c-accent {  color: var(--color-accent) !important;}
+.c-accent-dark {  color: var(--color-accent-dark) !important;}
+.c-accent-light {  color: var(--color-accent-light) !important;}
+.c-text-primary {  color: var(--color-text-primary) !important;}
+.c-text-secondary {  color: var(--color-text-secondary) !important;}
+.c-text-light {  color: var(--color-text-light) !important;}
+.c-success {  color: var(--color-success) !important;}
+.c-warning {  color: var(--color-warning) !important;}
+.c-danger {  color: var(--color-danger) !important;}
+.c-info {  color: var(--color-info) !important;}
 
 /* =========================
    CORES DE FUNDO

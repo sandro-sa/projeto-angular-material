@@ -1,240 +1,196 @@
 <main class="container" id="conteudo-principal">
 
-  <nav class="breadcrumb" aria-label="Caminho da página">
-    <a routerLink="/">Início</a>
-    <span aria-hidden="true">/</span>
-    <span>Cadastro de clientes</span>
-  </nav>
+	<nav class="breadcrumb" aria-label="Caminho da página">
+		<a routerLink="/">Início</a>
+		<span aria-hidden="true">/</span>
+		<span>Cadastro de clientes</span>
+	</nav>
 
-  <section aria-labelledby="titulo-cadastro">
-    <h1 id="titulo-cadastro" class="page-title">
-      Cadastro de clientes
-    </h1>
+	<section aria-labelledby="titulo-cadastro">
+		<h1 id="titulo-cadastro" class="page-title">
+			Cadastro de clientes
+		</h1>
 
-    <p class="page-description">
-      Preencha os dados abaixo para cadastrar um novo cliente.
+		<p class="page-description">
+			Preencha os dados abaixo para cadastrar um novo cliente.
 
-    </p>
+		</p>
 
-    @if(mensagemErro){
-      <app-app-alert
-      type="error"
-      title="Error ao salvar"
-      [message]="mensagemErro"
-      (closed)="mensagemErro = ''"
-      >
-    
-    </app-app-alert>
-    }
+		@if(mensagemErro){
+		<app-app-alert type="error" title="Error ao salvar" [message]="mensagemErro" (closed)="mensagemErro = ''">
 
-     @if(mensagemSucesso){
-      <app-app-alert
-      type="success"
-      title="Sucesso ao salvar"
-      [message]="mensagemSucesso"
-      (closed)="mensagemSucesso = ''"
-      >
-    
-    </app-app-alert>
-    }
- 
- 
-    <div class="row">
-      <div class="col-12">
-        <form 
-        class="mt-60" 
-        #clientesFrm="ngForm" 
-        (ngSubmit)="submitForm()"
-        autocomplete="on" 
-        novalidate aria-describedby="descricao-formulario"
-        >
-          <mat-card>
+		</app-app-alert>
+		}
 
-            <mat-card-content class="mt-20">
-              <fieldset class="form-section">
-                <legend class="form-section-title">
-                  Dados pessoais
-                </legend>
-                <p id="descricao-formulario" class="form-description">
-                  Os campos obrigatórios devem ser preenchidos antes de salvar.
-                </p>
+		@if(mensagemSucesso){
+		<app-app-alert type="success" title="Sucesso ao salvar" [message]="mensagemSucesso"
+			(closed)="mensagemSucesso = ''">
 
-                <div class="row">
-                  <!-- Nome -->
-                  <div class="col-12 col-md-6">
-                    <mat-form-field appearance="outline" class="width-100">
-                      <mat-label>Nome completo</mat-label>
-                      <input 
-                        matInput type="text" 
-                        name="nome" 
-                        id="nome" 
-                        placeholder="Ex.: Sandro Amancio de Sá"
-                        autocomplete="name" 
-                        required 
-                        minlength="3" 
-                        maxlength="120" 
-                        [(ngModel)]="cliente.nome"
-                        #nomeModel="ngModel"
-                        aria-describedby="nome-ajuda" 
-                        [attr.aria-invalid]="nomeModel.invalid && nomeModel.touched">
+		</app-app-alert>
+		}
 
-                      <mat-hint id="nome-ajuda">
-                        Digite o nome e sobrenome do cliente.
-                      </mat-hint>
 
-                      @if (nomeModel.hasError('required') && nomeModel.touched) {
-                      <mat-error>
-                        O nome completo é obrigatório.
-                      </mat-error>
-                      }
+		<div class="row">
+			<div class="col-12">
+				<form class="mt-60" #clientesFrm="ngForm" (ngSubmit)="submitForm(clientesFrm)" autocomplete="on" novalidate
+					aria-describedby="descricao-formulario">
+					<mat-card>
 
-                      @if (nomeModel.hasError('minlength') && nomeModel.touched) {
-                      <mat-error>
-                        O nome deve ter pelo menos 3 caracteres.
-                      </mat-error>
-                      }
-                      @if (nomeModel.hasError('maxlength') && nomeModel.touched) {
-                      <mat-error>
-                        O nome deve ter no maximo 120 caracteres.
-                      </mat-error>
-                      }
-                    </mat-form-field>
-                  </div>
+						<mat-card-content class="mt-20">
+							<fieldset class="form-section">
+								<legend class="form-section-title">
+									Dados pessoais
+								</legend>
+								<p id="descricao-formulario" class="form-description">
+									Os campos obrigatórios devem ser preenchidos antes de salvar.
+								</p>
 
-                  <!-- E-mail -->
+								<div class="row">
+									<!-- Nome -->
+									<div class="col-12 col-md-6">
+										<mat-form-field appearance="outline" class="width-100">
+											<mat-label>Nome completo</mat-label>
+											<input matInput type="text" name="nome" id="nome"
+												placeholder="Ex.: Sandro Amancio de Sá" autocomplete="name" required
+												minlength="3" maxlength="120" [(ngModel)]="cliente.nome"
+												#nomeModel="ngModel" aria-describedby="nome-ajuda"
+												[attr.aria-invalid]="nomeModel.invalid && nomeModel.touched">
 
-                  <div class="col-12 col-md-6">
-                    <mat-form-field appearance="outline" class="width-100">
-                      <mat-label>E-mail</mat-label>
-                      <input
-                        matInput
-                        type="email"
-                        name="email"
-                        id="email"
-                        placeholder="meuemail@meuprovedor.com.br"
-                        autocomplete="email"
-                        required
-                        email
-                        [(ngModel)]="cliente.email"
-                        #emailModel="ngModel"
-                        aria-describedby="email-ajuda"
-                        [attr.aria-invalid]="emailModel.invalid && emailModel.touched ? 'true' : null"
-                    >
+											<mat-hint id="nome-ajuda">
+												Digite o nome e sobrenome do cliente.
+											</mat-hint>
 
-                    <mat-hint id="email-ajuda">
-                        Digite um endereço de e-mail válido.
-                    </mat-hint>
+											@if (nomeModel.hasError('required') && nomeModel.touched) {
+											<mat-error>
+												O nome completo é obrigatório.
+											</mat-error>
+											}
 
-                      @if (emailModel.hasError('required') && emailModel.touched) {
-                      <mat-error>
-                        O email é obrigatório.
-                      </mat-error>
-                      }
+											@if (nomeModel.hasError('minlength') && nomeModel.touched) {
+											<mat-error>
+												O nome deve ter pelo menos 3 caracteres.
+											</mat-error>
+											}
+											@if (nomeModel.hasError('maxlength') && nomeModel.touched) {
+											<mat-error>
+												O nome deve ter no maximo 120 caracteres.
+											</mat-error>
+											}
+										</mat-form-field>
+									</div>
 
-                      @if (emailModel.hasError('email') && emailModel.touched) {
-                      <mat-error>
-                        O e-mail deve ser válido.
-                      </mat-error>
-                      }
-                    </mat-form-field>
-                  </div>
-                  <!-- CPF -->
-                  <div class="col-12 col-md-6">
-                    <mat-form-field appearance="outline" class="width-100">
-                      <mat-label>CPF</mat-label>
+									<!-- E-mail -->
 
-                      <input 
-                        matInput 
-                        type="text" 
-                        name="cpf" id="cpf" 
-                        placeholder="00000000000" 
-                        autocomplete="off"
-                        inputmode="numeric" 
-                        required minlength="11" 
-                        maxlength="11" 
-                        pattern="[0-9]{11}" 
-                        [(ngModel)]="cliente.cpf"
-                        #cpfModel="ngModel" 
-                        aria-describedby="cpf-ajuda"
-                        [attr.aria-invalid]="cpfModel.invalid && cpfModel.touched ? 'true' : null">
+									<div class="col-12 col-md-6">
+										<mat-form-field appearance="outline" class="width-100">
+											<mat-label>E-mail</mat-label>
+											<input matInput type="email" name="email" id="email"
+												placeholder="meuemail@meuprovedor.com.br" autocomplete="email" required
+												email [(ngModel)]="cliente.email" #emailModel="ngModel"
+												aria-describedby="email-ajuda"
+												[attr.aria-invalid]="emailModel.invalid && emailModel.touched ? 'true' : null">
 
-                      <mat-hint id="cpf-ajuda">
-                        Digite apenas os 11 números do CPF.
-                      </mat-hint>
+											<mat-hint id="email-ajuda">
+												Digite um endereço de e-mail válido.
+											</mat-hint>
 
-                      @if (cpfModel.hasError('required') && cpfModel.touched) {
-                      <mat-error>
-                        O CPF é obrigatório.
-                      </mat-error>
-                      }
+											@if (emailModel.hasError('required') && emailModel.touched) {
+											<mat-error>
+												O email é obrigatório.
+											</mat-error>
+											}
 
-                      @if (cpfModel.hasError('minlength') && cpfModel.touched) {
-                      <mat-error>
-                        O CPF deve ter 11 números.
-                      </mat-error>
-                      }
+											@if (emailModel.hasError('email') && emailModel.touched) {
+											<mat-error>
+												O e-mail deve ser válido.
+											</mat-error>
+											}
+										</mat-form-field>
+									</div>
+									<!-- CPF -->
+									<div class="col-12 col-md-6">
+										<mat-form-field appearance="outline" class="width-100">
+											<mat-label>CPF</mat-label>
 
-                      @if (cpfModel.hasError('pattern') && cpfModel.touched) {
-                      <mat-error>
-                        O CPF deve conter apenas números.
-                      </mat-error>
-                      }
-                    </mat-form-field>
-                  </div>
+											<input matInput type="text" name="cpf" id="cpf" placeholder="00000000000"
+												autocomplete="off" inputmode="numeric" required minlength="11"
+												maxlength="11" pattern="[0-9]{11}" [(ngModel)]="cliente.cpf"
+												#cpfModel="ngModel" aria-describedby="cpf-ajuda"
+												[attr.aria-invalid]="cpfModel.invalid && cpfModel.touched ? 'true' : null">
 
-                  <!-- Data Nascimento -->
-                   <div class="col-12 col-md-6">
-                  <mat-form-field appearance="outline" class="width-100">
-                    <mat-label>Data de nascimento</mat-label>
+											<mat-hint id="cpf-ajuda">
+												Digite apenas os 11 números do CPF.
+											</mat-hint>
 
-                    <input
-                      matInput
-                      type="date"
-                      name="dataNascimento"
-                      id="dataNascimento"
-                      autocomplete="bday"
-                      required
-                      [(ngModel)]="cliente.dataNascimento"
-                      #dataNascimentoModel="ngModel"
-                      aria-describedby="dataNascimento-ajuda"
-                      [attr.aria-invalid]="dataNascimentoModel.invalid && dataNascimentoModel.touched ? 'true' : null"
-                    >
+											@if (cpfModel.hasError('required') && cpfModel.touched) {
+											<mat-error>
+												O CPF é obrigatório.
+											</mat-error>
+											}
 
-                    <mat-hint id="dataNascimento-ajuda">
-                      Informe a data de nascimento do cliente.
-                    </mat-hint>
+											@if (cpfModel.hasError('minlength') && cpfModel.touched) {
+											<mat-error>
+												O CPF deve ter 11 números.
+											</mat-error>
+											}
 
-                    @if (dataNascimentoModel.hasError('required') && dataNascimentoModel.touched) {
-                      <mat-error>
-                        A data de nascimento é obrigatória.
-                      </mat-error>
-                    }
-                  </mat-form-field>
-                </div>
-                                </div>
-              </fieldset>
-            </mat-card-content>
+											@if (cpfModel.hasError('pattern') && cpfModel.touched) {
+											<mat-error>
+												O CPF deve conter apenas números.
+											</mat-error>
+											}
+										</mat-form-field>
+									</div>
 
-            <mat-card-actions align="end" class="form-actions">
-              <button mat-stroked-button type="reset">
-                <mat-icon fontIcon="backspace"></mat-icon>
-                Limpar
-              </button>
+									<!-- Data Nascimento -->
+									<div class="col-12 col-md-6">
+										<mat-form-field appearance="outline" class="width-100">
+											<mat-label>Data de nascimento</mat-label>
 
-            <button mat-raised-button color="primary" type="submit" [disabled]="clientesFrm.invalid">
-                <mat-icon fontIcon="save"></mat-icon>
-                Salvar
-            </button>
+											<input matInput type="date" name="dataNascimento" id="dataNascimento"
+												autocomplete="bday" required [(ngModel)]="cliente.dataNascimento"
+												#dataNascimentoModel="ngModel" aria-describedby="dataNascimento-ajuda"
+												[attr.aria-invalid]="dataNascimentoModel.invalid && dataNascimentoModel.touched ? 'true' : null">
 
-              <!-- <button mat-raised-button color="primary"  [disabled]="clientesFrm.invalid">
-                <mat-icon fontIcon="refresh"></mat-icon>
-                Atualizar
-              </button> -->
+											<mat-hint id="dataNascimento-ajuda">
+												Informe a data de nascimento do cliente.
+											</mat-hint>
 
-            </mat-card-actions>
-          </mat-card>
-        </form>
-      </div>
-    </div>
-  </section>
+											@if (dataNascimentoModel.hasError('required') &&
+											dataNascimentoModel.touched) {
+											<mat-error>
+												A data de nascimento é obrigatória.
+											</mat-error>
+											}
+										</mat-form-field>
+									</div>
+								</div>
+							</fieldset>
+						</mat-card-content>
+
+						<mat-card-actions align="end" class="form-actions">
+							<button mat-stroked-button type="reset">
+								<mat-icon fontIcon="backspace"></mat-icon>
+								Limpar
+							</button>
+
+							@if(!edit){
+							<button mat-raised-button color="primary" type="submit" [disabled]="clientesFrm.invalid">
+								<mat-icon fontIcon="save"></mat-icon>
+								Salvar
+							</button>
+							}@else{
+
+							<button mat-raised-button color="primary" [disabled]="clientesFrm.invalid">
+								<mat-icon fontIcon="refresh"></mat-icon>
+								Atualizar
+							</button>
+							}
+
+						</mat-card-actions>
+					</mat-card>
+				</form>
+			</div>
+		</div>
+	</section>
 </main>
