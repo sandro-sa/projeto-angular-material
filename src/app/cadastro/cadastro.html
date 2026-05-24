@@ -29,11 +29,10 @@
 		</app-app-alert>
 		}
 
-
 		<div class="row">
 			<div class="col-12">
-				<form class="mt-60" #clientesFrm="ngForm" (ngSubmit)="submitForm(clientesFrm)" autocomplete="on" novalidate
-					aria-describedby="descricao-formulario">
+				<form class="mt-60" #clientesFrm="ngForm" (ngSubmit)="submitForm(clientesFrm)" autocomplete="on"
+					novalidate aria-describedby="descricao-formulario">
 					<mat-card>
 
 						<mat-card-content class="mt-20">
@@ -112,28 +111,18 @@
 										<mat-form-field appearance="outline" class="width-100">
 											<mat-label>CPF</mat-label>
 
-											<input 
-												matInput 
-												type="text" 
-												name="cpf" 
-												id="cpf" 
-												placeholder="000.000.000-00"
-												autocomplete="off" 
-												inputmode="numeric" 
-												[(ngModel)]="cliente.cpf"
-												#cpfModel="ngModel" 
-												aria-describedby="cpf-ajuda"
-												[attr.aria-invalid]="cpfModel.invalid && cpfModel.touched ? 'true' : null" 
+											<input matInput type="text" name="cpf" id="cpf" placeholder="000.000.000-00"
+												autocomplete="off" inputmode="numeric" [(ngModel)]="cliente.cpf"
+												#cpfModel="ngModel" aria-describedby="cpf-ajuda"
+												[attr.aria-invalid]="cpfModel.invalid && cpfModel.touched ? 'true' : null"
 												mask="000.000.000-00" />
 
-												<mat-hint id="cpf-ajuda">Digite apenas os números do CPF.</mat-hint>
+											<mat-hint id="cpf-ajuda">Digite apenas os números do CPF.</mat-hint>
 
-												@if(cpfModel.invalid && cpfModel.touched){
-													<mat-error>CPF obrigatório ou incompleto</mat-error>
-												}
+											@if(cpfModel.invalid && cpfModel.touched){
+											<mat-error>CPF obrigatório ou incompleto</mat-error>
+											}
 
-											
-												
 										</mat-form-field>
 									</div>
 
@@ -161,6 +150,76 @@
 									</div>
 								</div>
 							</fieldset>
+
+							<fieldset class="form-section">
+								<legend class="form-section-title">Dados do endereço</legend>
+								<!-- UFs -->
+								 <div class="row">
+								<div class="col-12 col-md-6">
+										<mat-form-field appearance="outline" class="width-100">
+											<mat-label>UF: </mat-label>
+											<mat-select 
+											 required 
+											 name="uf" 
+											 [(ngModel)]="cliente.endereco.uf"
+											 #ufModel="ngModel"
+											 aria-describedby="uf-ajuda"
+											 (selectionChange)="onUfChange($event.value)"
+											 [compareWith]="compareUF"
+											 >
+											
+											@for(uf of estados; track uf.sigla){
+												<mat-option [value]="uf.sigla">{{uf.sigla}} - {{uf.nome}}</mat-option>
+											}
+
+											</mat-select>
+
+											<mat-hint id="uf-ajuda">
+												Escolha um Estado.
+											</mat-hint>
+
+											@if (ufModel.hasError('required') && ufModel.touched) {
+											<mat-error>
+												É preciso escoler um estado!
+											</mat-error>
+											}
+
+										</mat-form-field>
+									</div>
+									<!-- Municipios -->
+									 <div class="col-12 col-md-6">
+										<mat-form-field appearance="outline" class="width-100">
+											<mat-label>Munícipios: </mat-label>
+											<mat-select 
+											 required 
+											 name="municipio" 
+											 [(ngModel)]="cliente.endereco.municipio"
+											 #municipioModel="ngModel"
+											 aria-describedby="municipio-ajuda"
+											 >
+											
+											@for(m of municipios; track m.codigo_ibge){
+												<mat-option [value]="m.nome"> {{m.nome}}</mat-option>
+											}
+
+											</mat-select>
+
+											<mat-hint id="municipio-ajuda">
+												Escolha um Munícipio.
+											</mat-hint>
+
+											@if (municipioModel.hasError('required') && municipioModel.touched) {
+											<mat-error>
+												É preciso escoler um munícipio!
+											</mat-error>
+											}
+
+											
+										</mat-form-field>
+									</div>
+									</div>
+							</fieldset>
+
 						</mat-card-content>
 
 						<mat-card-actions align="end" class="form-actions">

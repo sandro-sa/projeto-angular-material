@@ -40,7 +40,7 @@ export class Pesquisa implements OnInit {
   @ViewChild(MatTable) table!: MatTable<Cliente>;
   nomePesquisa: string = '';
   dataSource = new MatTableDataSource<Cliente>([]);
-  displayedColumns: string[] = ['ID', 'Nome','CPF', 'E-mail', 'Data Nascimento', 'Ações'];
+  displayedColumns: string[] = ['ID', 'Nome','CPF', 'E-mail', 'Data Nascimento','Localidade', 'Ações'];
 
 
   constructor(private service: ClienteService, private router: Router) { }
